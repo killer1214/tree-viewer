@@ -209,3 +209,21 @@ footer{
     color: white;
 
 }
+
+#vs-tree-menu .ctx-item {
+
+    padding: 6px 12px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+}
+
+#vs-tree-menu .ctx-item:hover {
+
+    background: #007acc;
+
+    color: white;
+
+}

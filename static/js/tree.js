@@ -6,7 +6,6 @@ class TreeRenderer {
     //     return null;
     // }
 
-
     constructor(options) {
 
         this.container = document.getElementById(options.containerId);
@@ -38,6 +37,7 @@ class TreeRenderer {
             }
         });
 
+        this.initContextMenu();
     }
 
     /* =========================
@@ -138,11 +138,44 @@ render() {
         双击重命名（✔ 正确位置）
         ========================= */
 
-        row.ondblclick = (e) => {
+        let clickTimer = null;
+
+        row.onclick = (e) => {
 
             e.stopPropagation();
 
-            this.startRename(node);
+            if (clickTimer) {
+
+                clearTimeout(clickTimer);
+
+                clickTimer = null;
+
+                this.startRename(node);
+
+                return;
+            }
+
+            clickTimer = setTimeout(() => {
+
+                this.selectNode(node);
+
+                this.updateProperty(node);
+
+                clickTimer = null;
+
+            }, 200);
+        };
+        row.oncontextmenu = (e) => {
+
+            e.preventDefault();
+
+            e.stopPropagation();
+
+            this.selectNode(node);
+
+            this.updateProperty(node);
+
+            this.showMenu(node, e.clientX, e.clientY);
         };
 
         // row.style.cursor = "pointer";
@@ -859,6 +892,110 @@ render() {
 
             if (e.key === "Enter") input.blur();
         };
+    }
+
+    initContextMenu() {
+
+        this.menu = document.createElement("div");
+
+        this.menu.id = "vs-tree-menu";
+
+        this.menu.style.position = "fixed";
+
+        this.menu.style.zIndex = 99999;
+
+        this.menu.style.background = "#2b2b2b";
+
+        this.menu.style.color = "#fff";
+
+        this.menu.style.borderRadius = "6px";
+
+        this.menu.style.padding = "4px 0";
+
+        this.menu.style.minWidth = "160px";
+
+        this.menu.style.boxShadow = "0 5px 20px rgba(0,0,0,0.3)";
+
+        this.menu.style.display = "none";
+
+        document.body.appendChild(this.menu);
+
+        document.addEventListener("click", () => {
+
+            this.hideMenu();
+
+        });
+    }
+
+    showMenu(node, x, y) {
+
+        this.currentNode = node;
+
+        const isFolder = node.type === "folder";
+
+        this.menu.innerHTML = `
+            <div class="ctx-item" data-action="rename">✏️ Rename</div>
+            ${isFolder ? `<div class="ctx-item" data-action="newFile">📄 New File</div>` : ""}
+            ${isFolder ? `<div class="ctx-item" data-action="newFolder">📁 New Folder</div>` : ""}
+            <div class="ctx-item" data-action="delete">❌ Delete</div>
+        `;
+
+        this.menu.style.left = x + "px";
+
+        this.menu.style.top = y + "px";
+
+        this.menu.style.display = "block";
+
+        this.menu.onclick = (e) => {
+
+            const action = e.target.dataset.action;
+
+            if (!action) return;
+
+            this.handleMenuAction(action, node);
+
+            this.hideMenu();
+
+        };
+    }
+
+    hideMenu() {
+
+        if (this.menu) {
+
+            this.menu.style.display = "none";
+
+        }
+    }
+
+    handleMenuAction(action, node) {
+
+        switch (action) {
+
+            case "rename":
+
+                this.startRename(node);
+
+                break;
+
+            case "delete":
+
+                this.removeNode(node.id);
+
+                break;
+
+            case "newFile":
+
+                this.addNode(node.id, "new_file.txt", "file");
+
+                break;
+
+            case "newFolder":
+
+                this.addNode(node.id, "new_folder", "folder");
+
+                break;
+        }
     }
 
 }
