@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="zh">
 
 <head>
 
@@ -16,9 +16,149 @@ href="/static/css/style.css">
 
 <body>
 
-<h2>Tree Editor</h2>
+<div id="app">
 
-<div id="tree"></div>
+    <!-- Header -->
+
+    <header>
+
+        <div class="logo">
+
+            🌳 Tree Editor
+
+        </div>
+
+        <div>
+
+            <button>
+
+                🌙
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Toolbar -->
+
+    <div class="toolbar">
+
+        <button id="newFolder">
+
+            📂 新建目录
+
+        </button>
+
+        <button id="newFile">
+
+            📄 新建文件
+
+        </button>
+
+        <button id="save">
+
+            💾 保存
+
+        </button>
+
+        <button id="refresh">
+
+            🔄 刷新
+
+        </button>
+
+        <input
+
+            id="search"
+
+            placeholder="搜索..."
+
+        >
+
+    </div>
+
+    <!-- Main -->
+
+    <main>
+
+        <!-- Tree -->
+
+        <aside id="treePanel">
+
+            <div class="panelTitle">
+
+                Explorer
+
+            </div>
+
+            <div id="tree">
+
+            </div>
+
+        </aside>
+
+        <!-- Property -->
+
+        <section id="propertyPanel">
+
+            <div class="panelTitle">
+
+                属性
+
+            </div>
+
+            <div id="property">
+
+                <table>
+
+                    <tr>
+
+                        <td>ID</td>
+
+                        <td id="propId"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Name</td>
+
+                        <td id="propName"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Type</td>
+
+                        <td id="propType"></td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        Status
+
+        <span id="status">
+
+            Ready
+
+        </span>
+
+    </footer>
+
+</div>
 
 <script src="/static/js/app.js"></script>
 

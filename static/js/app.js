@@ -1,13 +1,39 @@
 async function loadTree(){
 
-    let r = await fetch("/api/tree");
+    const response = await fetch("/api/tree");
 
-    let tree = await r.json();
+    const data = await response.json();
 
     document.getElementById("tree").innerHTML =
 
-        "<pre>"+JSON.stringify(tree,null,4)+"</pre>";
+        "<pre>"+
+
+        JSON.stringify(data,null,4)+
+
+        "</pre>";
+
+    document.getElementById("status").innerHTML=
+
+        "Tree Loaded";
 
 }
 
 loadTree();
+
+document.getElementById("search")
+
+.addEventListener(
+
+"input",
+
+function(){
+
+    console.log(
+
+        this.value
+
+    );
+
+}
+
+);

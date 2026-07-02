@@ -1,17 +1,195 @@
-body{
+*{
 
-    font-family:Consolas;
+    margin:0;
 
-    margin:30px;
+    padding:0;
+
+    box-sizing:border-box;
 
 }
 
+body{
+
+    background:#f3f3f3;
+
+    font-family:Segoe UI;
+
+}
+
+#app{
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* Header */
+
+header{
+
+    height:55px;
+
+    background:#2c3e50;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 20px;
+
+}
+
+.logo{
+
+    font-size:22px;
+
+}
+
+/* Toolbar */
+
+.toolbar{
+
+    background:white;
+
+    border-bottom:1px solid #ddd;
+
+    padding:10px;
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.toolbar button{
+
+    padding:6px 15px;
+
+    cursor:pointer;
+
+}
+
+.toolbar input{
+
+    margin-left:auto;
+
+    width:250px;
+
+    padding:6px;
+
+}
+
+/* Main */
+
+main{
+
+    flex:1;
+
+    display:flex;
+
+    overflow:hidden;
+
+}
+
+/* Left */
+
+#treePanel{
+
+    width:350px;
+
+    background:white;
+
+    border-right:1px solid #ddd;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* Right */
+
+#propertyPanel{
+
+    flex:1;
+
+    background:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* Panel Title */
+
+.panelTitle{
+
+    height:40px;
+
+    line-height:40px;
+
+    background:#ecf0f1;
+
+    padding-left:15px;
+
+    font-weight:bold;
+
+}
+
+/* Tree */
+
 #tree{
 
-    border:1px solid #ddd;
+    flex:1;
+
+    overflow:auto;
+
+    padding:10px;
+
+}
+
+/* Property */
+
+#property{
 
     padding:20px;
 
-    min-height:400px;
+}
+
+#property table{
+
+    border-collapse:collapse;
+
+}
+
+#property td{
+
+    border:1px solid #ddd;
+
+    padding:10px;
+
+}
+
+/* Footer */
+
+footer{
+
+    height:30px;
+
+    background:#2c3e50;
+
+    color:white;
+
+    line-height:30px;
+
+    padding-left:15px;
 
 }
