@@ -1,0 +1,44 @@
+{
+    "id": 1,
+    "name": "project",
+    "type": "folder",
+    "expanded": true,
+    "children": [
+        {
+            "id": 2,
+            "name": "src",
+            "type": "folder",
+            "expanded": true,
+            "children": [
+                {
+                    "id": 3,
+                    "name": "main.py",
+                    "type": "file"
+                },
+                {
+                    "id": 4,
+                    "name": "server.py",
+                    "type": "file"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "name": "docs",
+            "type": "folder",
+            "expanded": true,
+            "children": [
+                {
+                    "id": 6,
+                    "name": "api.md",
+                    "type": "file"
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "name": "README.md",
+            "type": "file"
+        }
+    ]
+}

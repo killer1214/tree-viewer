@@ -1,18 +1,38 @@
-from flask import Flask,render_template
-from parser.parser import parse_tree,to_dict
-import json
+from flask import Flask
 
-app=Flask(__name__)
+from flask import render_template
+
+from api.tree_api import tree_bp
+
+
+app = Flask(
+
+    __name__,
+
+    static_folder="static",
+
+    template_folder="templates"
+
+)
+
+app.register_blueprint(tree_bp)
+
 
 @app.route("/")
-def home():
 
-    with open("input/tree.txt", encoding="utf-8") as f:
-        root=parse_tree(f.readlines())
+def index():
 
-    return render_template(
-        "index.html",
-        tree=json.dumps(to_dict(root))
+    return render_template("index.html")
+
+
+if __name__ == "__main__":
+
+    app.run(
+
+        host="0.0.0.0",
+
+        port=5000,
+
+        debug=True
+
     )
-
-app.run(debug=True)

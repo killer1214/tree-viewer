@@ -1,0 +1,17 @@
+body{
+
+    font-family:Consolas;
+
+    margin:30px;
+
+}
+
+#tree{
+
+    border:1px solid #ddd;
+
+    padding:20px;
+
+    min-height:400px;
+
+}
