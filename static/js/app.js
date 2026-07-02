@@ -2,26 +2,67 @@ let treeApp;
 
 async function initTree() {
 
-    try {
+    treeApp = new TreeRenderer({
+        containerId: "tree",
+        propertyPanel: document.getElementById("property")
+    });
 
-        treeApp = new TreeRenderer({
-            containerId: "tree",
-            propertyPanel: document.getElementById("property")
-        });
+    await treeApp.load("/api/tree");
 
-        console.log("TreeRenderer created");
+    document.getElementById("status").innerText = "Loaded";
 
-        await treeApp.load("/api/tree");
-
-        console.log("Tree loaded:", treeApp.data);
-
-        document.getElementById("status").innerText = "Loaded";
-
-    } catch (err) {
-
-        console.error("Tree init failed:", err);
-
-    }
+    bindToolbar();
 }
 
 initTree();
+
+/* =========================
+   工具栏绑定（关键修复）
+=========================*/
+
+function bindToolbar() {
+
+    document.getElementById("newFile").onclick = () => {
+
+        const node = treeApp.selectedNode;
+
+        if (!node) return alert("请选择目录");
+
+        if (node.type !== "folder") {
+
+            alert("只能在文件夹下创建");
+
+            return;
+        }
+
+        treeApp.api.addFile(node.id, "new_file.txt");
+    };
+
+    document.getElementById("newFolder").onclick = () => {
+
+        const node = treeApp.selectedNode;
+
+        if (!node) return alert("请选择目录");
+
+        if (node.type !== "folder") {
+
+            alert("只能在文件夹下创建");
+
+            return;
+        }
+
+        treeApp.api.addFolder(node.id, "new_folder");
+    };
+
+    document.getElementById("save").onclick = () => {
+
+        console.log("save clicked (not implemented yet)");
+
+    };
+
+    document.getElementById("refresh").onclick = () => {
+
+        treeApp.api.refresh();
+
+    };
+}

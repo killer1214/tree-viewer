@@ -30,6 +30,14 @@ class TreeRenderer {
             "#19c2c2"
         ];
 
+        document.addEventListener("keydown", (e) => {
+
+            if (e.key === "F2" && this.selectedNode) {
+
+                this.startRename(this.selectedNode);
+            }
+        });
+
     }
 
     /* =========================
@@ -113,7 +121,31 @@ render() {
 
         row.className = "node-row";
 
-        row.style.cursor = "pointer";
+        /* =========================
+        单击选中
+        ========================= */
+
+        row.onclick = (e) => {
+
+            e.stopPropagation();
+
+            this.selectNode(node);
+
+            this.updateProperty(node);
+        };
+
+        /* =========================
+        双击重命名（✔ 正确位置）
+        ========================= */
+
+        row.ondblclick = (e) => {
+
+            e.stopPropagation();
+
+            this.startRename(node);
+        };
+
+        // row.style.cursor = "pointer";
 
         /* 图标 */
 
@@ -238,16 +270,18 @@ render() {
 
         this.selectedNode = node;
 
-        document.querySelectorAll(".tree-node").forEach(el => {
+        this.updateProperty(node);
 
-            el.classList.remove("selected");
+        // 🚀 自动提升到 folder（可选优化）
+        if (node.type === "file") {
 
-        });
+            const parent = this.findParent(this.data, node.id);
 
-        const el = document.querySelector(`[data-id='${node.id}']`);
+            if (parent) {
 
-        if (el) el.classList.add("selected");
-
+                this.selectedNode = parent;
+            }
+        }
     }
 
     /* =========================
@@ -302,8 +336,13 @@ render() {
 
     onContextMenu(node, e) {
 
-        console.log("context menu:", node);
+        e.preventDefault();
 
+        this.createContextMenu(node, e.clientX, e.clientY);
+
+        this.selectNode(node);
+
+        this.updateProperty(node);
     }
 
     /* =========================
@@ -538,10 +577,14 @@ render() {
     ==========================*/
 
     addNode(parentId, name, type = "file") {
+        console.log("addNode:", parentId, name, type);
 
         const parent = this.findNode(this.data, parentId);
 
         if (!parent) return;
+
+        // 🚨 防止 file 作为父节点
+        if (parent.type !== "folder") return;
 
         if (!parent.children) parent.children = [];
 
@@ -569,6 +612,12 @@ render() {
         const parent = this.findParent(this.data, id);
 
         if (!parent || !parent.children) return;
+
+        const node = this.findNode(this.data, id);
+
+        if (!node) return;
+
+        if (!confirm(`Delete "${node.name}" ?`)) return;
 
         parent.children =
             parent.children.filter(c => c.id !== id);
@@ -705,6 +754,111 @@ render() {
             this.render()
     };
 
+    createContextMenu(node, x, y) {
 
+        this.removeContextMenu();
+
+        const menu = document.createElement("div");
+
+        menu.id = "tree-context-menu";
+
+        menu.style.position = "fixed";
+
+        menu.style.left = x + "px";
+
+        menu.style.top = y + "px";
+
+        menu.style.background = "#fff";
+
+        menu.style.border = "1px solid #ddd";
+
+        menu.style.boxShadow = "0 2px 10px rgba(0,0,0,0.2)";
+
+        menu.style.zIndex = 9999;
+
+        menu.style.fontSize = "13px";
+
+        menu.innerHTML = `
+            <div class="ctx-item" data-action="rename">✏️ 重命名</div>
+            <div class="ctx-item" data-action="delete">❌ 删除</div>
+            <div class="ctx-item" data-action="newFile">📄 新建文件</div>
+            <div class="ctx-item" data-action="newFolder">📁 新建文件夹</div>
+        `;
+
+        menu.onclick = (e) => {
+
+            const action = e.target.dataset.action;
+
+            if (!action) return;
+
+            this.handleContextAction(action, node);
+
+            this.removeContextMenu();
+
+        };
+
+        document.body.appendChild(menu);
+
+        this.currentContextNode = node;
+    }
+
+    removeContextMenu() {
+
+        const old = document.getElementById("tree-context-menu");
+
+        if (old) old.remove();
+    }
+
+    handleContextAction(action, node) {
+
+        switch (action) {
+
+            case "rename":
+                this.startRename(node);
+                break;
+
+            case "delete":
+                this.removeNode(node.id);
+                break;
+
+            case "newFile":
+                this.addNode(node.id, "new_file.txt", "file");
+                break;
+
+            case "newFolder":
+                this.addNode(node.id, "new_folder", "folder");
+                break;
+        }
+    }
+
+    startRename(node) {
+
+        const el = document.querySelector(
+            `[data-id='${node.id}'] .node-label`
+        );
+
+        if (!el) return;
+
+        const input = document.createElement("input");
+
+        input.value = node.name;
+
+        input.style.width = "120px";
+
+        el.replaceWith(input);
+
+        input.focus();
+
+        input.onblur = () => {
+
+            this.renameNode(node.id, input.value);
+
+        };
+
+        input.onkeydown = (e) => {
+
+            if (e.key === "Enter") input.blur();
+        };
+    }
 
 }

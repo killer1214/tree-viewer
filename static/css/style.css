@@ -193,3 +193,19 @@ footer{
     padding-left:15px;
 
 }
+
+#tree-context-menu .ctx-item {
+
+    padding: 8px 12px;
+
+    cursor: pointer;
+
+}
+
+#tree-context-menu .ctx-item:hover {
+
+    background: #2d8cf0;
+
+    color: white;
+
+}
