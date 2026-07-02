@@ -1,39 +1,27 @@
-async function loadTree(){
+let treeApp;
 
-    const response = await fetch("/api/tree");
+async function initTree() {
 
-    const data = await response.json();
+    try {
 
-    document.getElementById("tree").innerHTML =
+        treeApp = new TreeRenderer({
+            containerId: "tree",
+            propertyPanel: document.getElementById("property")
+        });
 
-        "<pre>"+
+        console.log("TreeRenderer created");
 
-        JSON.stringify(data,null,4)+
+        await treeApp.load("/api/tree");
 
-        "</pre>";
+        console.log("Tree loaded:", treeApp.data);
 
-    document.getElementById("status").innerHTML=
+        document.getElementById("status").innerText = "Loaded";
 
-        "Tree Loaded";
+    } catch (err) {
 
+        console.error("Tree init failed:", err);
+
+    }
 }
 
-loadTree();
-
-document.getElementById("search")
-
-.addEventListener(
-
-"input",
-
-function(){
-
-    console.log(
-
-        this.value
-
-    );
-
-}
-
-);
+initTree();
