@@ -1,0 +1,13 @@
+project
+├── docs
+│   ├── api
+│   │   ├── api.md
+│   │   └── auth.md
+│   └── design.md
+├── src
+│   ├── core
+│   │   ├── config.py
+│   │   └── util.py
+│   ├── main.py
+│   └── server.py
+└── README.md
